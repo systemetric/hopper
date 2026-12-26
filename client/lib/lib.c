@@ -106,7 +106,7 @@ hopper_open(struct hopper_pipe *pipe)
         goto cleanup;
     }
 
-    if (pipe->gid != (unsigned int)-1)
+    if (pipe->gid != (gid_t)-1)
         res = chown(pipe_path, -1, pipe->gid);
 
     int open_flags = get_open_flags(pipe->flags);
